@@ -15,6 +15,11 @@
     --title: #c8a44a;
   }
 
+  :root { --safe-b: env(safe-area-inset-bottom, 0px); }
+  @media (display-mode: standalone) and (pointer: coarse) and (orientation: portrait) {
+    :root { --safe-b: max(env(safe-area-inset-bottom, 0px), 48px); }
+  }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
@@ -23,6 +28,9 @@
     font-family: 'Share Tech Mono', monospace;
     font-size: 15px;
     height: 100vh;
+    height: 100dvh;
+    /* keep clear of the phone's status and navigation bars */
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) var(--safe-b) env(safe-area-inset-left, 0px);
     display: flex;
     flex-direction: column;
     overflow: hidden;

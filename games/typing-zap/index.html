@@ -2,10 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Typing Zap</title>
   <style>
     body { margin: 0; font-family: sans-serif; background: #15141f; color: white; overflow: hidden; }
+    @media (display-mode: standalone) and (pointer: coarse) and (orientation: portrait) {
+      #gameInput { margin-bottom: 40px; }
+    }
     canvas { display: block; }
     #menu {
       position: absolute; top: 80px; left: 20px; background: #222; padding: 20px; border-radius: 10px; z-index: 10;
@@ -15,7 +18,7 @@
     #menu p { margin: 0 0 16px; color: #bbb; max-width: 18em; font-size: 0.9em; }
     #menu select, #menu button { font-size: 1em; }
     #gameInput {
-      position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); font-size: 24px; padding: 5px;
+      position: absolute; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); font-size: 24px; padding: 5px;
       width: 300px; display: none; z-index: 10;
     }
   </style>

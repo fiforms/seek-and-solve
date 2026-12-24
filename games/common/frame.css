@@ -9,20 +9,29 @@
   --bar: #1f5a3c; --bar-ink: #fff8dc; --accent: #e0a412;
   --frame-bg: #f3f1e6; --card: #fffdf5; --ink: #1f3a2e; --muted: #4e6257; --line: #d9ded0;
   --bar-h: 44px;
+  /* Room taken by the phone's own bars and notch (needs viewport-fit=cover in the page). */
+  --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px);
   color-scheme: light;
   font: 16px/1.4 system-ui, sans-serif;
+}
+/* Some Android phones draw their navigation bar over an installed app without saying how tall it is,
+   so always leave at least that much (48px) under the controls. */
+@media (display-mode: standalone) and (pointer: coarse) and (orientation: portrait) {
+  :root { --safe-b: max(env(safe-area-inset-bottom, 0px), 48px); }
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; }
 body { margin: 0; color: var(--ink); overflow: hidden; overscroll-behavior: none; }
 .app {
-  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--bar-h) minmax(0, 1fr); height: 100vh; height: 100dvh;
+  position: fixed; inset: 0; /* exactly the visible screen; vh units can be taller than that on phones */
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: calc(var(--bar-h) + var(--safe-t)) minmax(0, 1fr);
+  padding: 0 env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
   background: radial-gradient(ellipse at 50% 30%, #fffdf0, transparent 70%), var(--frame-bg);
 }
 
 /* Title bar */
 .bar {
-  display: flex; align-items: center; gap: 8px; padding: 0 8px; background: var(--bar); color: var(--bar-ink);
+  display: flex; align-items: center; gap: 8px; padding: var(--safe-t) 8px 0; background: var(--bar); color: var(--bar-ink);
   box-shadow: 0 2px 8px #0003; z-index: 2;
 }
 .brand { display: flex; align-items: center; gap: 8px; min-width: 0; font: 600 1.15rem/1 Georgia, serif; letter-spacing: -.02em; white-space: nowrap; }
@@ -42,7 +51,7 @@ html.embedded [data-home] { display: none; }
 
 /* Stage: the board gets everything the controls do not */
 .stage {
-  display: grid; min-height: 0; gap: 4px; padding: 4px 8px calc(6px + env(safe-area-inset-bottom));
+  display: grid; min-height: 0; gap: 4px; padding: 4px 8px calc(6px + var(--safe-b));
   grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto;
   grid-template-areas: "board" "info" "tools";
 }
@@ -64,7 +73,7 @@ html.embedded [data-home] { display: none; }
 @media (orientation: landscape) and (min-width: 640px) {
   .stage {
     position: relative; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
-    grid-template-areas: "board"; padding: 0 8px;
+    grid-template-areas: "board"; padding: 0 8px var(--safe-b);
   }
   .tools, .info { position: absolute; top: 12px; z-index: 4; width: 140px; pointer-events: none; }
   .tools > *, .info > * { pointer-events: auto; }
@@ -79,7 +88,7 @@ html.embedded [data-home] { display: none; }
 @media (orientation: landscape) and (min-width: 640px) {
   .stage.square {
     grid-template-columns: minmax(150px, 1fr) min(calc(100dvh - var(--bar-h) - 14px), calc(100% - 350px)) minmax(170px, 1fr);
-    grid-template-areas: "tools board info"; gap: 14px; padding: 6px 14px;
+    grid-template-areas: "tools board info"; gap: 14px; padding: 6px 14px calc(6px + var(--safe-b));
   }
   .stage.square .tools, .stage.square .info { position: static; align-self: start; padding-top: 8px; pointer-events: auto; }
   .stage.square .tools { justify-self: end; width: 150px; }
@@ -103,14 +112,14 @@ button:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid
 /* How-to-play drawer */
 .scrim { position: fixed; inset: 0; background: #0006; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 5; }
 .drawer {
-  position: fixed; top: 0; right: 0; bottom: 0; width: min(340px, 88vw); padding: 18px 18px 24px; overflow-y: auto;
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(340px, 88vw); padding: calc(18px + var(--safe-t)) 18px calc(24px + var(--safe-b)); overflow-y: auto;
   background: var(--card); box-shadow: -8px 0 24px #0003; z-index: 6; visibility: hidden;
   transform: translateX(100%); transition: transform .22s ease, visibility 0s .22s;
 }
 .drawer h2 { margin: 0 0 8px; font: 600 1.4rem/1.1 Georgia, serif; }
 .drawer ul { margin: 10px 0 14px; padding-left: 20px; color: var(--muted); font-size: .95rem; }
 .drawer li + li { margin-top: 8px; }
-.drawer .close { position: absolute; top: 10px; right: 10px; width: 34px; min-height: 34px; padding: 0; border-radius: 50%; }
+.drawer .close { position: absolute; top: calc(10px + var(--safe-t)); right: 10px; width: 34px; min-height: 34px; padding: 0; border-radius: 50%; }
 .drawer .keys { color: var(--muted); font-size: .8rem; border-top: 1px solid var(--line); padding-top: 12px; }
 body.help-open .scrim { opacity: 1; pointer-events: auto; }
 body.help-open .drawer { visibility: visible; transform: none; transition: transform .22s ease; }

@@ -49,7 +49,7 @@ input { accent-color: var(--green); width: 16px; height: 16px; margin: 0; }
 .clue .cap { fill: #c9a94e; stroke: #8a6a1e; stroke-width: .015; }
 .clue .shine { fill: #fff; stroke: none; opacity: .85; pointer-events: none; }
 .clue text { font: 700 .34px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; fill: var(--ink); pointer-events: none; }
-.clue .pointer { fill: #26403555; stroke: none; }
+.clue .pointer { fill: #f5d77a; stroke: none; }
 .clue[data-state="done"] circle { fill: #dcefd8; stroke: #2e806a; }
 .clue[data-state="done"] text { fill: #2e806a; }
 .clue[data-state="over"] circle { fill: #ffe3dd; stroke: var(--red); }
