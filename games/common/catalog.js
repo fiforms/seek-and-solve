@@ -23,6 +23,10 @@ window.GAME_CATALOG = [
     "blurb": "Hunt the foxes hiding in the forest: one per lane, aisle and patch of woods, and no two can be neighbors."
   },
   {
+    "id": "candlelight", "title": "Candlelight", "emoji": "🕯️", "hunt": true, "reveal": "overlay",
+    "blurb": "Set out candles to light every street in Bethlehem, but never let one candle shine on another."
+  },
+  {
     "id": "star-lights", "title": "Star Lights", "emoji": "🌟", "hunt": true, "reveal": "overlay",
     "blurb": "Light one star in each color of a triangle tree. Numbers count the stars in each line."
   },

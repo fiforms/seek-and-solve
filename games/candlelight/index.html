@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#232a55">
+<title>Candlelight</title>
+<link rel="stylesheet" href="../common/frame.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <a href="../index.html" data-home aria-label="All games" title="All games">◀</a>
+    <div class="brand"><span class="icon" aria-hidden="true">🕯️</span><span>Candlelight</span></div>
+    <span class="spacer"></span>
+    <label for="level" class="sr-only">Level</label>
+    <select id="level"></select>
+    <button class="round" data-help aria-expanded="false" aria-controls="guide" aria-label="How to play" title="How to play">?</button>
+  </header>
+  <main class="stage square" aria-label="Play Candlelight">
+    <div class="board-wrap">
+      <svg id="board" role="group" aria-label="The streets of Bethlehem" aria-describedby="rules"></svg>
+    </div>
+    <div class="info">
+      <span id="progress" class="pill"></span>
+      <p id="status" class="status" role="status"></p>
+    </div>
+    <div class="tools">
+      <button id="undo" disabled>↶ Undo</button>
+      <button id="restart" disabled>Start over</button>
+      <button id="hint">💡 Hint</button>
+      <button id="new-board" class="primary">New town</button>
+    </div>
+  </main>
+  <div class="scrim"></div>
+  <aside class="drawer" id="guide" aria-label="How to play">
+    <button class="close" data-help-close aria-label="Close">✕</button>
+    <h2>How to play</h2>
+    <ul id="rules">
+      <li>It’s a dark night in Bethlehem. Set out candles until <strong>every street is lit</strong>.</li>
+      <li>A candle shines <strong>up, down, left and right</strong> until its light meets a building.</li>
+      <li><strong>No candle may shine on another candle.</strong></li>
+      <li>A <strong>number</strong> on a building tells exactly how many candles touch its four sides.
+        Corners don’t count. Buildings with no number can have any amount.</li>
+      <li><strong>Tap</strong> a street to set a candle there. <strong>Press and hold</strong>
+        (or <strong>right-click</strong>) to mark a place where no candle can go.
+        Do the same again to take it back.</li>
+      <li>You never have to guess. Start with the numbers: a 0 has no candles, and a 4 has one on every side.</li>
+      <li>Stuck? Pick a dark street and ask, “<strong>Where could its light come from?</strong>”
+        Or ask, “<strong>What would go wrong</strong> if I put a candle here?”</li>
+    </ul>
+    <p class="keys">Arrow keys move. Enter or Space sets a candle, X marks “no candle.”</p>
+  </aside>
+</div>
+<script src="../common/game.js"></script>
+<script src="../common/frame.js"></script>
+<script src="puzzle.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+/* Page layout, bar, buttons and the how-to drawer come from ../common/frame.css. */
+:root { --bar: #232a55; --accent: #f0b03a; }
+
+.night { fill: #1a2046; }
+.cell { outline: none; -webkit-touch-callout: none; -webkit-user-select: none; }
+.street { cursor: pointer; }
+.street .floor { fill: #39427a; transition: fill .3s; }
+.street.lit .floor { fill: #ffdc82; }
+.street.candle .floor { fill: #fff0bd; }
+.street.clash .floor { fill: #f2a193; }
+@media (hover: hover) { .street:hover .floor { filter: brightness(1.12); } }
+.street.pressing .floor { filter: brightness(.85); }
+.cross { stroke: #aeb8ec; stroke-width: .9; stroke-linecap: round; display: none; }
+.street.lit .cross { stroke: #946a1c; }
+.street.cross-on .cross { display: inline; }
+.taper { display: none; pointer-events: none; }
+.street.candle .taper { display: inline; }
+.wax { fill: #b3263a; } .stripe { fill: #fff; opacity: .85; } .dish { fill: #7c5317; }
+.flame { fill: #f58a1f; } .flame-core { fill: #fff6c8; }
+.flames { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker 1.7s ease-in-out infinite alternate; }
+@keyframes flicker { 40% { transform: scale(.93, 1.05); } 70% { transform: scale(1.05, .95); } to { transform: scale(.97, 1.08); } }
+
+/* Buildings */
+.wall { fill: #a98a68; } .roof { fill: #80654a; } .door { fill: #4b3829; }
+.window { fill: #4b3829; transition: fill 1s; }
+.thatch { fill: #6b4524; } .post { fill: #80552d; } .inside { fill: #2c1d14; } .hay { fill: #e6bd55; }
+.plate { fill: #35271c; }
+.number { fill: #fff; font: 750 5.6px/1 system-ui, sans-serif; text-anchor: middle; }
+.building.done .plate { fill: #1d6b43; }
+.building.over .plate { fill: #b3261e; stroke: #fff; stroke-width: .5; stroke-dasharray: 1.2 .8; }
+
+.marks { pointer-events: none; }
+.marks rect { fill: none; rx: 1; }
+.marks .target { stroke: #14a0c4; stroke-width: 1.1; animation: blink .6s ease-in-out 5 alternate; }
+.marks .because { stroke: #ff7bd0; stroke-width: 1; stroke-dasharray: 1.8 1.2; }
+.marks .focus { stroke: #111; stroke-width: 1.2; }
+.marks .focus + .focus { stroke: #fff; stroke-width: .5; }
+@keyframes blink { from { stroke-opacity: .2; } }
+
+/* When the whole town is lit, the star comes out over the stable. */
+.star { opacity: 0; pointer-events: none; }
+.star .rays { fill: url(#rays); }
+.star .points { fill: #fffbe6; stroke: #d08a10; stroke-width: .5; stroke-linejoin: round; }
+#board.won .street { cursor: default; }
+#board.won .street:hover .floor { filter: none; }
+#board.won .window { fill: #ffe9a0; }
+#board.won .star { opacity: 1; transition: opacity 1.6s .5s; }
+#board.won .rays { animation: shine 2.6s ease-in-out 2s infinite alternate; }
+@keyframes shine { to { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) {
+  .flames, .marks .target, #board.won .rays { animation: none; }
+}
