@@ -18,14 +18,17 @@
   width: min(100cqw, 780px);
   height: 100%;
   display: grid;
-  grid-template-columns: repeat(var(--tube-count), minmax(38px, 82px));
+  grid-template-columns: repeat(var(--tube-count), minmax(0, 82px));
   align-items: center;
   justify-content: center;
   gap: clamp(5px, 1.2cqw, 14px);
   padding: 18px 8px 8px;
+  touch-action: manipulation;   /* quick taps must not zoom the page */
 }
 
-.tube {
+/* The marbles are sized from their tube (cqw, cqh), so any number of tubes fits any screen. */
+.board .tube {
+  container-type: size;
   position: relative;
   width: 100%;
   height: min(54cqh, 330px);
@@ -39,9 +42,12 @@
   transition: transform 0.16s ease, filter 0.16s ease;
 }
 
-.tube:hover {
-  transform: translateY(-3px);
-  filter: drop-shadow(0 10px 7px #26314a30);
+/* Mouse only: on a touch screen "hover" sticks to the last tube tapped. */
+@media (hover: hover) {
+  .tube:hover {
+    transform: translateY(-3px);
+    filter: drop-shadow(0 10px 7px #26314a30);
+  }
 }
 
 .tube.selected {
@@ -95,14 +101,16 @@
 
 .marble-slot {
   height: calc(25% - 1px);
-  min-height: 34px;
-  display: grid;
-  place-items: center;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .marble {
   display: block;
-  width: clamp(38px, 72%, 58px);
+  flex: none;
+  width: min(86cqw, 18cqh, 38px);
   aspect-ratio: 1;
   border-radius: 50%;
   background:
@@ -121,7 +129,7 @@
 
 /* A marble in mid-pour, above everything on the board. */
 .marble.flying {
-  position: fixed;
+  position: absolute;
   z-index: 50;
   margin: 0;
   pointer-events: none;
@@ -160,20 +168,19 @@
 @media (orientation: portrait), (max-width: 639px) {
   .board {
     width: 100%;
-    grid-template-columns: repeat(var(--tube-count), minmax(38px, 68px));
+    grid-template-columns: repeat(var(--tube-count), minmax(0, 68px));
     gap: 4px;
   }
-  .tube {
-    min-height: 150px;
+  .status {
+    min-height: 2.8em;   /* two lines, so a longer message never shifts the tubes */
+    display: flex;
+    align-items: center;
   }
   .well {
     width: 76%;
   }
-  .marble-slot {
-    min-height: 28px;
-  }
   .marble {
-    width: clamp(32px, 74%, 46px);
+    width: min(86cqw, 18cqh, 46px);
   }
   .stage .tools {
     gap: 5px;
@@ -192,6 +199,13 @@
   }
   .tube {
     height: min(48cqh, 300px);
+  }
+}
+
+/* A phone held sideways: use the height there is. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .tube {
+    height: 78cqh;
   }
 }
 

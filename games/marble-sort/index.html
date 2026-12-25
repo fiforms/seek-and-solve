@@ -245,6 +245,9 @@
     const lip = Math.min(board.children[from].getBoundingClientRect().top,
       board.children[to].getBoundingClientRect().top);
     const targetSlots = slotsOf(to);
+    // The copies sit in the board's own box, so phone zoom and toolbars can't offset them.
+    const layer = board.parentElement;
+    const origin = layer.getBoundingClientRect();
     let longest = 0;
 
     const landings = startRects.map((start, i) => {
@@ -254,9 +257,9 @@
       ghost.className = "marble flying";
       ghost.setAttribute("aria-hidden", "true");
       Object.assign(ghost.style, {
-        left: `${start.left}px`, top: `${start.top}px`, width: `${end.width}px`
+        left: `${start.left - origin.left}px`, top: `${start.top - origin.top}px`, width: `${end.width}px`
       });
-      document.body.append(ghost);
+      layer.append(ghost);
       marble.classList.add("landing");
 
       const dx = end.left - start.left;
@@ -307,6 +310,10 @@
       return;
     }
 
+    // A new message first, so any change in layout happens before the marbles are measured.
+    if (count < runLength) setStatus(`Only ${count} fit. That tube is full now.`);
+    else setStatus(count > 1 ? `Poured ${count} marbles together.` : "Marble poured.");
+
     // Top marble leaves first and lands lowest.
     const sourceSlots = slotsOf(from);
     const startRects = [];
@@ -319,8 +326,6 @@
     target.push(...source.splice(source.length - count, count));
     moves++;
     selected = null;
-    if (count < runLength) setStatus(`Only ${count} fit. That tube is full now.`);
-    else setStatus(count > 1 ? `Poured ${count} marbles together.` : "Marble poured.");
     render();
     animatePour(from, index, startRects, firstSlot, () => {
       if (isComplete()) finish();
@@ -444,6 +449,7 @@
     render();
   }
 
+  window.addEventListener("resize", settle);   // turning the phone ends a pour in place
   undoButton.addEventListener("click", undo);
   restartButton.addEventListener("click", restart);
   hintButton.addEventListener("click", giveHint);
