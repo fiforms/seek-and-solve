@@ -44,7 +44,7 @@ window.GAME_CATALOG = [
   },
   {
     "id": "christmas-memory", "title": "Christmas Memory Match", "emoji": "🎄", "hunt": true, "reveal": "overlay",
-    "blurb": "Flip the cards and find every matching pair of Christmas treasures."
+    "blurb": "Flip the cards and find every matching set of three Christmas treasures, with a harder Expert level."
   },
   {
     "id": "christmas-bible-quiz", "title": "Christmas Bible Quiz", "emoji": "📖", "hunt": true, "reveal": "overlay",
@@ -52,7 +52,7 @@ window.GAME_CATALOG = [
   },
   {
     "id": "safari-pals", "title": "Safari Pals", "emoji": "🦁", "hunt": true, "reveal": "overlay",
-    "blurb": "Match six pairs of friendly safari animals while tracking your moves and time."
+    "blurb": "Match safari animals in Beginner pairs, Standard triples, or a harder Expert game."
   },
   {
     "id": "joseph-adventure", "title": "Joseph in Egypt", "emoji": "🐪", "hunt": false, "reveal": null,
@@ -81,6 +81,10 @@ window.GAME_CATALOG = [
   {
     "id": "guess-number", "title": "Guess the Number", "emoji": "🔢", "hunt": true, "tab": "misc", "reveal": "overlay",
     "blurb": "1 to 100 in six tries. Is it luck, or is there a strategy?"
+  },
+  {
+    "id": "rocket-math", "title": "Rocket Math", "emoji": "🚀", "hunt": true, "reveal": "overlay",
+    "blurb": "Solve simple math problems to build and launch a rocket."
   },
   {
     "id": "terminal", "title": "Terminal Puzzle", "emoji": "💻", "hunt": true, "tab": "misc", "reveal": "secret",

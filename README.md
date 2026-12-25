@@ -22,6 +22,7 @@ It runs on Chromebooks, phones and any web host.
 | 🖼️ | **Hidden Message**: two identical-looking photos hide text in their difference | Image layers and blend modes |
 | 🔦 | **Hidden Image**: a "black" picture with a secret in its darkest pixels | Levels and brightness |
 | 🔢 | **Guess the Number**: 1–100 in six tries, with a hangman | Binary search |
+| 🚀 | **Rocket Math**: solve math problems to assemble and launch a rocket | Arithmetic |
 | 💻 | **Terminal Puzzle**: a fake computer that only knows `ls` and `cat` | Command lines |
 | 🐱 | **Cat and Mouse**: program the cat with `right 3`, `down 2` | First programming |
 | ⚡ | **Typing Zap**: zap falling words, with Science and Bible word levels | Typing |
@@ -33,7 +34,7 @@ It runs on Chromebooks, phones and any web host.
 | ⛪ | **Stained Glass**: color a nativity window in four colors, with no touching panes alike | Logic and elimination |
 | 🎄 | **Christmas Memory Match**: find six sets of three matching holiday treasures | Visual memory |
 | 📖 | **Christmas Bible Quiz**: sort 26 signs in a Christmas scene into “in the Bible” and “not there,” then see the verses | Bible knowledge and careful reading |
-| 🦁 | **Safari Pals**: match six pairs of friendly safari animals | Visual memory |
+| 🦁 | **Safari Pals**: match safari animals in Beginner pairs, Standard triples, or a harder Expert game | Visual memory |
 | 🔮 | **Marble Sort**: sort colored marbles into matching tubes | Planning and logic |
 | 🐪 | **Joseph in Egypt**: a text adventure through Genesis 37–50 | Reading and precise typing |
 
