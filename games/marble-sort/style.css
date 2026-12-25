@@ -115,8 +115,22 @@
   transition: transform 0.16s ease;
 }
 
-.tube.selected .marble-slot:last-child .marble {
-  transform: scale(1.08);
+.marble.landing {
+  visibility: hidden;
+}
+
+/* A marble in mid-pour, above everything on the board. */
+.marble.flying {
+  position: fixed;
+  z-index: 50;
+  margin: 0;
+  pointer-events: none;
+  transition: none;
+  will-change: transform;
+}
+
+.marble.lifted {
+  transform: translateY(-4px) scale(1.05);
   box-shadow:
     inset -5px -7px 8px #0002,
     0 0 0 4px #f6b73c88,
