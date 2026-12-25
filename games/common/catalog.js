@@ -47,6 +47,10 @@ window.GAME_CATALOG = [
     "blurb": "Flip the cards and find every matching pair of Christmas treasures."
   },
   {
+    "id": "christmas-bible-quiz", "title": "Christmas Bible Quiz", "emoji": "📖", "hunt": true, "reveal": "overlay",
+    "blurb": "Which parts of the Christmas picture are really in the Bible, and which are not?"
+  },
+  {
     "id": "safari-pals", "title": "Safari Pals", "emoji": "🦁", "hunt": true, "reveal": "overlay",
     "blurb": "Match six pairs of friendly safari animals while tracking your moves and time."
   },

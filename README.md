@@ -32,6 +32,7 @@ It runs on Chromebooks, phones and any web host.
 | ❄️ | **Snowflake Jump**: hop snowflakes off the tree until the last one lands on top as the star | Planning ahead |
 | ⛪ | **Stained Glass**: color a nativity window in four colors, with no touching panes alike | Logic and elimination |
 | 🎄 | **Christmas Memory Match**: find six sets of three matching holiday treasures | Visual memory |
+| 📖 | **Christmas Bible Quiz**: sort 20 signs in a Christmas scene into “in the Bible” and “not there,” then see the verses | Bible knowledge and careful reading |
 | 🦁 | **Safari Pals**: match six pairs of friendly safari animals | Visual memory |
 | 🔮 | **Marble Sort**: sort colored marbles into matching tubes | Planning and logic |
 | 🐪 | **Joseph in Egypt**: a text adventure through Genesis 37–50 | Reading and precise typing |

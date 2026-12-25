@@ -1,0 +1,88 @@
+:root {
+  --bar: #6b1420; --bar-ink: #fff4d6; --accent: #e8b84a;
+  --frame-bg: #f6efe0; --card: #fffaf0; --ink: #33201a; --muted: #6d574b; --line: #e2d3b8;
+}
+[hidden] { display: none !important; }
+
+/* Portrait: a tall picture that scrolls sideways, with the answer panel under it. */
+.stage { grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "board" "panel"; gap: 8px; }
+.scroller { position: absolute; inset: 0; display: flex; overflow: auto; overscroll-behavior: contain; }
+.picture {
+  position: relative; flex: none; margin: auto; aspect-ratio: 1672 / 941; container-type: inline-size;
+  width: max(100cqw, min(177.6cqh, 1100px));
+}
+.picture img { display: block; width: 100%; height: 100%; border-radius: 10px; user-select: none; }
+.panel { grid-area: panel; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; min-height: 0; }
+.panel p, .panel h1 { margin: 0; }
+.panel h1 { font: 600 1.6rem/1.1 Georgia, serif; }
+#question { color: var(--muted); }
+.row { display: flex; gap: 8px; width: 100%; max-width: 460px; }
+.row > * { flex: 1 1 0; min-width: 0; }
+#answers button { min-height: 54px; font-size: 1rem; }
+#answers button[aria-pressed="true"] { background: #234b86; border-color: #234b86; color: #fff; }
+#finish { width: 100%; max-width: 460px; }
+
+/* The signs: see-through buttons on top of the painted ones */
+.stage .sign {
+  position: absolute; min-height: 0; padding: 0; background: none; border: 0; border-radius: 1cqw; box-shadow: none;
+}
+.stage .sign:hover { box-shadow: 0 0 0 .2cqw #fff9; }
+.stage .sign:active { transform: none; }
+.stage .sign[aria-current] { box-shadow: 0 0 0 .35cqw #fff, 0 0 1.6cqw .9cqw #ffd84d; z-index: 1; }
+.sign:focus-visible { outline: 3px solid #7fd0ff; outline-offset: 4px; }
+.badge {
+  position: absolute; left: -1.7cqw; top: -1.5cqw; width: 2.8cqw; height: 2.8cqw; border-radius: 50%;
+  display: grid; place-items: center; background: #fff; color: #fff; font: 800 1.7cqw/1 system-ui, sans-serif;
+  box-shadow: 0 0 0 .2cqw #234b86, 0 .2cqw .6cqw #000a;
+}
+.badge:empty { display: none; }
+.sign[data-result="right"] .badge { background: #1c7a43; box-shadow: 0 0 0 .25cqw #fff; }
+.sign[data-result="wrong"] .badge { background: #c4261d; box-shadow: 0 0 0 .25cqw #fff; }
+
+/* After the quiz */
+#lesson { display: grid; gap: 6px; max-width: 560px; max-height: 32dvh; overflow-y: auto; font-size: .95rem; }
+#verdict { font-weight: 750; }
+#verdict[data-result="right"] { color: #1a6241; }
+#verdict[data-result="wrong"] { color: #952724; }
+blockquote { margin: 0; font: italic 1rem/1.4 Georgia, serif; color: var(--muted); }
+blockquote cite { font: 650 .85rem system-ui, sans-serif; white-space: nowrap; }
+
+dialog {
+  width: min(520px, 94vw); max-height: 90dvh; overflow-y: auto; padding: 22px; border: 0; border-radius: 18px;
+  background: var(--card); color: var(--ink); text-align: center; box-shadow: 0 16px 60px #0008;
+}
+dialog::backdrop { background: #1a0a0ccc; }
+dialog h2 { margin: 4px 0; font: 600 1.7rem/1.1 Georgia, serif; }
+dialog .row { margin: 16px auto 0; }
+dialog button {
+  min-height: 46px; font: 650 1rem/1.1 system-ui, sans-serif; color: var(--ink); background: var(--card);
+  border: 1px solid var(--line); border-radius: 10px; cursor: pointer;
+}
+#look { background: var(--bar); border-color: var(--bar); color: var(--bar-ink); }
+.result-emoji { font-size: 3rem; line-height: 1.1; }
+.result-score { margin: 0; font-size: 1.3rem; font-weight: 750; }
+#result-misses { margin: 12px 0 0; padding: 0; list-style: none; text-align: left; font-size: .95rem; }
+#result-misses li { padding: 8px 0; border-top: 1px solid var(--line); }
+#result-misses:empty { display: none; }
+
+/* Landscape: the picture as large as it fits, with the panel beside it. */
+@media (orientation: landscape) and (min-width: 640px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr) clamp(190px, 21vw, 320px); grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: "board panel"; gap: 14px; padding: 8px 14px calc(8px + var(--safe-b)) 8px;
+  }
+  .scroller { overflow: hidden; }
+  .picture { width: min(100cqw, 177.6cqh); }
+  .panel { justify-content: safe center; overflow-y: auto; gap: 12px; padding: 3px; }
+  .panel .row { flex-direction: column; }
+  .panel .row > * { flex: none; }
+  .panel #review { flex-flow: row wrap; }
+  .panel #review > * { flex: 1 1 40%; }
+  #lesson { max-height: none; }
+}
+@media (max-height: 460px) and (orientation: landscape) {
+  .panel { gap: 6px; justify-content: flex-start; }
+  .panel h1 { font-size: 1.25rem; }
+  #question { font-size: .85rem; }
+  #answers button { min-height: 44px; }
+}

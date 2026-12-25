@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6b1420">
+<title>Christmas Bible Quiz</title>
+<link rel="stylesheet" href="../common/frame.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <a href="../index.html" data-home aria-label="All games" title="All games">◀</a>
+    <div class="brand"><span class="icon" aria-hidden="true">📖</span><span>Christmas Bible Quiz</span></div>
+    <span class="spacer"></span>
+    <button class="round" data-help aria-expanded="false" aria-controls="guide" aria-label="How to play" title="How to play">?</button>
+  </header>
+  <main class="stage" aria-label="Play Christmas Bible Quiz">
+    <div class="board-wrap">
+      <div class="scroller">
+        <div id="picture" class="picture" role="group" aria-label="The Christmas story, with 20 signs to sort">
+          <img src="bible-quiz.webp" width="1672" height="941" alt="A painted Christmas scene with 20 signs">
+        </div>
+      </div>
+    </div>
+    <section class="panel" aria-label="Your answer">
+      <span id="progress" class="pill"></span>
+      <h1 id="sign-name"></h1>
+      <p id="question">Is this in the Bible’s Christmas story?</p>
+      <div id="answers" class="row">
+        <button id="yes" aria-pressed="false">📖 In the Bible</button>
+        <button id="no" aria-pressed="false">🚫 Not there</button>
+      </div>
+      <button id="finish" class="primary" disabled>See my score</button>
+      <div id="lesson" aria-live="polite" hidden>
+        <p id="verdict"></p>
+        <p id="note"></p>
+        <blockquote id="verse"></blockquote>
+      </div>
+      <div id="review" class="row" hidden>
+        <button id="previous">◀ Back</button>
+        <button id="next">Next ▶</button>
+        <button id="scores">My score</button>
+      </div>
+    </section>
+  </main>
+  <div class="scrim"></div>
+  <aside class="drawer" id="guide" aria-label="How to play">
+    <button class="close" data-help-close aria-label="Close">✕</button>
+    <h2>How to play</h2>
+    <ul>
+      <li>This picture has 20 signs. Some name things in the <strong>Bible’s Christmas story</strong>.
+        Others come from songs, plays and paintings.</li>
+      <li>For each sign, choose <strong>📖 In the Bible</strong> or <strong>🚫 Not there</strong>.</li>
+      <li><strong>Read every word on the sign.</strong> One extra word can make it wrong!</li>
+      <li>Tap any sign to go to it. You can change your answers until you ask for your score.</li>
+      <li>The Christmas story is in <strong>Matthew 1–2</strong> and <strong>Luke 1–2</strong>.</li>
+    </ul>
+    <p class="keys">Y means “in the Bible,” N means “not there.” Left and right arrows move between signs.</p>
+  </aside>
+</div>
+<dialog id="result" aria-labelledby="result-title">
+  <div id="result-emoji" class="result-emoji" aria-hidden="true"></div>
+  <h2 id="result-title"></h2>
+  <p id="result-score" class="result-score"></p>
+  <p id="result-text"></p>
+  <ul id="result-misses"></ul>
+  <div class="row">
+    <button id="look"></button>
+    <button id="again">Play again</button>
+  </div>
+</dialog>
+<script src="../common/game.js"></script>
+<script src="../common/frame.js"></script>
+<script src="signs.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
