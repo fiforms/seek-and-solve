@@ -19,6 +19,7 @@
       <option value="4">Easy</option>
       <option value="5" selected>Medium</option>
       <option value="6">Hard</option>
+      <option value="7-1">Expert</option>
     </select>
     <button class="round" data-help aria-expanded="false" aria-controls="guide" aria-label="How to play" title="How to play">?</button>
   </header>
@@ -50,7 +51,7 @@
       <li>A tube holds <strong>four marbles</strong>. If they don't all fit, the rest stay where they were.</li>
       <li>You win when every tube is empty or holds four marbles of one color.</li>
     </ul>
-    <p class="keys">Tip: try to keep some space free, so you have somewhere to pour.</p>
+    <p class="keys">Tip: try to keep some space free, so you have somewhere to pour. Expert gives you only one empty tube.</p>
   </aside>
 </div>
 
@@ -88,6 +89,7 @@
   let moves = 0;
   let won = false;
   let colorCount = 5;
+  let emptyCount = 2;
 
   function cloneTubes(value) {
     return value.map(tube => tube.slice());
@@ -122,7 +124,7 @@
     );
   }
 
-  function makePuzzle(count) {
+  function makePuzzle(count, empties) {
     const marbles = [];
     for (let i = 0; i < count; i++) {
       marbles.push(i, i, i, i);
@@ -134,8 +136,9 @@
       for (let i = 0; i < count; i++) {
         tubes.push(shuffledMarbles.slice(i * CAPACITY, (i + 1) * CAPACITY));
       }
-      tubes.push([], []);
-    } while (isComplete() && attempts++ < 20);
+      for (let i = 0; i < empties; i++) tubes.push([]);
+      // With one empty tube, only deal puzzles the hint search can solve.
+    } while ((isComplete() || (empties < 2 && !findNextMove())) && attempts++ < 20);
   }
 
   // The tube elements stay in place between renders, so lifts animate and focus is kept.
@@ -430,7 +433,7 @@
 
   function newGame() {
     settle();
-    makePuzzle(colorCount);
+    makePuzzle(colorCount, emptyCount);
     startingTubes = cloneTubes(tubes);
     history = [];
     moves = 0;
@@ -446,20 +449,25 @@
   hintButton.addEventListener("click", giveHint);
   newButton.addEventListener("click", newGame);
   levelSelect.addEventListener("change", () => {
-    colorCount = Number(levelSelect.value);
+    // "colors" or "colors-empties"
+    const [colors, empties] = levelSelect.value.split("-").map(Number);
+    colorCount = colors;
+    emptyCount = empties || 2;
     newGame();
   });
 
   Hunt.start(station => {
     const requested = Hunt.option(station, "colors", 5);
     colorCount = Math.max(3, Math.min(8, Number(requested) || 5));
-    levelSelect.value = [4, 5, 6].includes(colorCount) ? String(colorCount) : "";
+    emptyCount = Number(Hunt.option(station, "empty", 2)) === 1 ? 1 : 2;
+    const level = emptyCount === 1 ? `${colorCount}-1` : String(colorCount);
+    levelSelect.value = level;
     if (!levelSelect.value) {
       const option = document.createElement("option");
-      option.value = String(colorCount);
-      option.textContent = `${colorCount} colors`;
+      option.value = level;
+      option.textContent = `${colorCount} colors${emptyCount === 1 ? ", 1 empty tube" : ""}`;
       levelSelect.append(option);
-      levelSelect.value = String(colorCount);
+      levelSelect.value = level;
     }
     newGame();
   });
