@@ -31,7 +31,7 @@ It runs on Chromebooks, phones and any web host.
 | 🔺 | **Tri-doku**: Sudoku on a triangle; 1–4 in every block, no repeats three in a row along any line | Logic and number sense |
 | ❄️ | **Snowflake Jump**: hop snowflakes off the tree until the last one lands on top as the star | Planning ahead |
 | ⛪ | **Stained Glass**: color a nativity window in four colors, with no touching panes alike | Logic and elimination |
-| 🎄 | **Christmas Memory Match**: find six pairs of holiday treasures | Visual memory |
+| 🎄 | **Christmas Memory Match**: find six sets of three matching holiday treasures | Visual memory |
 | 🦁 | **Safari Pals**: match six pairs of friendly safari animals | Visual memory |
 | 🔮 | **Marble Sort**: sort colored marbles into matching tubes | Planning and logic |
 | 🐪 | **Joseph in Egypt**: a text adventure through Genesis 37–50 | Reading and precise typing |
