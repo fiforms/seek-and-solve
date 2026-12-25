@@ -195,8 +195,8 @@ document.addEventListener("keydown", event => {
 
 Hunt.start(station => {
   if (Hunt.embedded) {
-    const wanted = Number(Hunt.option(station, "pass", 15));
-    passMark = Number.isFinite(wanted) ? Math.max(0, Math.min(TOTAL, wanted)) : 15;
+    const wanted = Number(Hunt.option(station, "pass", 20));
+    passMark = Number.isFinite(wanted) ? Math.max(0, Math.min(TOTAL, wanted)) : 20;
   }
   start();
 });
