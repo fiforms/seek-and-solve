@@ -223,6 +223,7 @@
   });
 
   restartButton.addEventListener("click", () => {
+    if (!Hunt.confirmNew(inProgress())) return;
     toys = startingToys.map(toy => ({ ...toy }));
     history = [];
     selected = null;
@@ -242,8 +243,17 @@
     render();
   });
 
-  newButton.addEventListener("click", () => makePuzzle(Number(levelSelect.value)));
-  levelSelect.addEventListener("change", () => makePuzzle(Number(levelSelect.value)));
+  // Has the player done anything that new toys would throw away?
+  function inProgress() {
+    return !won && history.length > 0;
+  }
+  newButton.addEventListener("click", () => {
+    if (Hunt.confirmNew(inProgress())) makePuzzle(Number(levelSelect.value));
+  });
+  levelSelect.addEventListener("change", () => {
+    if (Hunt.confirmNew(inProgress())) makePuzzle(Number(levelSelect.value));
+    else levelSelect.value = String(activeCategories.length);
+  });
 
   Hunt.start(station => {
     const binCount = Hunt.option(station, "bins", 4);

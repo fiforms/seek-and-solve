@@ -62,11 +62,12 @@
 .stage .status { max-width: 38em; }
 .pill { background: #31583a; }
 
-/* Portrait: question across the top, answers beside the arrow pad. */
+/* Portrait: question across the top, answers beside the arrow pad.
+   Hint, not New maze, sits under the down arrow, where a stray tap does no harm. */
 .stage .tools {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "question question" "answers arrows" "hint new";
+  grid-template-areas: "question question" "answers arrows" "new hint";
   align-items: center;
   gap: 8px;
   width: 100%;
@@ -89,6 +90,8 @@
   grid-area: hint;
   font-size: .85rem;
 }
+/* Expert clues are long, so an opened hint gets a row to itself. */
+.stage .hint.shown { grid-area: 4 / 1 / auto / -1; }
 .answers {
   grid-area: answers;
   display: grid;
@@ -164,6 +167,7 @@
     overflow-y: auto;
     justify-self: end;
   }
+  .stage .hint.shown { grid-area: hint; }
   .answers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stage .answers button { min-height: 42px; }
   .directions { --key: clamp(36px, 9dvh, 64px); }

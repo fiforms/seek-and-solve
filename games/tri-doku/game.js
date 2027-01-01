@@ -299,8 +299,19 @@ undoButton.addEventListener("click", () => {
   saveGame();
 });
 document.querySelector("#check").addEventListener("click", () => { checked = true; render(); });
-document.querySelector("#new-board").addEventListener("click", () => newPuzzle(level));
-levelSelect.addEventListener("change", () => newPuzzle(levelSelect.value));
+// Has the player done anything that a new puzzle would throw away?
+function inProgress() {
+  flushTap();
+  return !svg.classList.contains("won") && 
+    (notes.some(Boolean) || values.some((value, cell) => value !== puzzle.givens[cell]));
+}
+document.querySelector("#new-board").addEventListener("click", () => {
+  if (Hunt.confirmNew(inProgress())) newPuzzle(level);
+});
+levelSelect.addEventListener("change", () => {
+  if (Hunt.confirmNew(inProgress())) newPuzzle(levelSelect.value);
+  else levelSelect.value = level;
+});
 showPeers.addEventListener("change", () => { render(); saveGame(); });
 
 Hunt.start(station => {

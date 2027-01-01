@@ -34,6 +34,7 @@ let soundOn = true;
 let activeAnimals = animals.slice(0, 6);
 let stationSetCount = null;
 let cardsPerMatch = 3;
+let currentLevel; // so the level picker can go back if a change is cancelled
 
 function shuffle(items) {
   const copy = [...items];
@@ -150,6 +151,7 @@ function createCard(animal) {
 }
 
 function startGame() {
+  currentLevel = levelSelect.value;
   stopTimer();
   if (winTimeoutId) {
     clearTimeout(winTimeoutId);
@@ -181,11 +183,22 @@ function startGame() {
   deck.forEach(animal => board.appendChild(createCard(animal)));
 }
 
+// Has the player done anything that a new game would throw away?
+function inProgress() {
+  return matches < activeAnimals.length && (moves > 0 || selectedCards.length > 0);
+}
+
 levelSelect.addEventListener("change", () => {
+  if (!Hunt.confirmNew(inProgress())) {
+    levelSelect.value = currentLevel;
+    return;
+  }
   stationSetCount = null;
   startGame();
 });
-restartButton.addEventListener("click", startGame);
+restartButton.addEventListener("click", () => {
+  if (Hunt.confirmNew(inProgress())) startGame();
+});
 playAgainButton.addEventListener("click", startGame);
 soundButton.addEventListener("click", () => {
   soundOn = !soundOn;

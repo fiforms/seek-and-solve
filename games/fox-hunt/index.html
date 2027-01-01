@@ -347,6 +347,7 @@ const retryButton = document.querySelector("#retry");
 let size, puzzle, marks, tiles, activeCell;
 let attack = false;   // fox attack: stepping on a hidden fox ends the game
 let lost = null;   // the cell of the fox you stepped on, or null while the hunt goes on
+let won = false;
 let history = [];
 // The mark left on a tile with no fox: a grey paw print ("a fox passed through, but didn't stay").
 const PAW = `<svg class="paw" viewBox="0 0 24 24" aria-hidden="true"><g>
@@ -464,6 +465,7 @@ function render(check = false) {
   const icons = { animal: "🦊", empty: PAW, auto: "·", blank: "" };
   const labels = { animal: "fox", empty: "marked empty", auto: "too close to a fox", blank: "unmarked" };
   const win = lost === null && count === size && !conflicts.size;
+  won = win;
   for (const [cell, tile] of tiles.entries()) {
     // After a loss only the fox you stepped on is shown (the rest of the forest stays a mystery).
     const state = lost === cell ? "animal" : marks[cell] === "blank" && auto.has(cell) ? "auto" : marks[cell];
@@ -656,8 +658,17 @@ document.querySelector("#check").addEventListener("click", () => render(true));
 retryButton.addEventListener("click", tryAgain);
 attackButton.addEventListener("click", () => setAttack(!attack));
 document.querySelector("#over-new").addEventListener("click", () => start(size));
-document.querySelector("#new-board").addEventListener("click", () => start(size));
-sizeSelect.addEventListener("change", () => start(Number(sizeSelect.value)));
+// Has the player done anything that a new forest would throw away?
+function inProgress() {
+  return !won && lost === null && marks.some(mark => mark !== "blank");
+}
+document.querySelector("#new-board").addEventListener("click", () => {
+  if (Hunt.confirmNew(inProgress())) start(size);
+});
+sizeSelect.addEventListener("change", () => {
+  if (Hunt.confirmNew(inProgress())) start(Number(sizeSelect.value));
+  else sizeSelect.value = size;
+});
 showIds.addEventListener("change", () => {
   board.classList.toggle("show-ids", showIds.checked);
   saveGame();

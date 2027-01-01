@@ -451,11 +451,27 @@
 
   window.addEventListener("resize", settle);   // turning the phone ends a pour in place
   undoButton.addEventListener("click", undo);
-  restartButton.addEventListener("click", restart);
+  restartButton.addEventListener("click", () => {
+    if (Hunt.confirmNew(inProgress())) restart();
+  });
   hintButton.addEventListener("click", giveHint);
-  newButton.addEventListener("click", newGame);
+  // Has the player done anything that a new puzzle would throw away?
+  function inProgress() {
+    settle();   // the last pour may have just won the game
+    return !won && history.length > 0;
+  }
+  // The level picker's value: "colors" or "colors-empties"
+  function levelValue() {
+    return emptyCount === 1 ? `${colorCount}-1` : String(colorCount);
+  }
+  newButton.addEventListener("click", () => {
+    if (Hunt.confirmNew(inProgress())) newGame();
+  });
   levelSelect.addEventListener("change", () => {
-    // "colors" or "colors-empties"
+    if (!Hunt.confirmNew(inProgress())) {
+      levelSelect.value = levelValue();
+      return;
+    }
     const [colors, empties] = levelSelect.value.split("-").map(Number);
     colorCount = colors;
     emptyCount = empties || 2;
@@ -466,7 +482,7 @@
     const requested = Hunt.option(station, "colors", 5);
     colorCount = Math.max(3, Math.min(8, Number(requested) || 5));
     emptyCount = Number(Hunt.option(station, "empty", 2)) === 1 ? 1 : 2;
-    const level = emptyCount === 1 ? `${colorCount}-1` : String(colorCount);
+    const level = levelValue();
     levelSelect.value = level;
     if (!levelSelect.value) {
       const option = document.createElement("option");

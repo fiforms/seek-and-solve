@@ -33,6 +33,9 @@ It should run from any static host and on a school Chromebook.
 - Start the game inside `Hunt.start`, not before. In a hunt, the station sends its options only
   after the players unlock it.
 - `Hunt.win()` does nothing in free play, so keep your game's own "You win!" message.
+- Before a "New puzzle" button, "Start over" button or level picker wipes a game, check `Hunt.confirmNew(inProgress)`.
+  It asks "Are you sure?" if `inProgress` is true, and returns false if the player wants to keep
+  playing. If they cancel a level change, set the picker back to the current level.
 - In free play, `game.js` adds a small "◀ All games" button in the top-right corner. Don't put
   anything important there.
 

@@ -37,6 +37,7 @@ let hint; // what the Hint button shows for the current question
 let steps;
 let phase;
 let finished;
+let currentLevel; // so the level picker can go back if a change is cancelled
 
 function shuffle(items) {
   const shuffled = items.slice();
@@ -184,6 +185,7 @@ function showQuestion() {
   questionEl.textContent = question.text;
   hint = question.hint;
   hintEl.textContent = "💡 Hint";
+  hintEl.classList.remove("shown");
   hintEl.hidden = false;
   answersEl.replaceChildren();
 
@@ -288,7 +290,8 @@ function move(direction) {
 }
 
 function startNewMaze() {
-  const level = LEVELS[levelSelect.value];
+  currentLevel = levelSelect.value;
+  const level = LEVELS[currentLevel];
   size = level.size;
   finish = size * size - 1;
   maze = makeMaze(level.path);
@@ -302,6 +305,11 @@ function startNewMaze() {
   setStatus("Answer a Bible question to take your first step.");
 }
 
+// Has the player done anything that a new maze would throw away?
+function inProgress() {
+  return !finished && (steps > 0 || phase === "move");
+}
+
 document.addEventListener("keydown", event => {
   if (phase !== "move" || finished) {
     return;
@@ -313,9 +321,22 @@ document.addEventListener("keydown", event => {
   }
 });
 
-document.getElementById("new-maze").addEventListener("click", startNewMaze);
-levelSelect.addEventListener("change", startNewMaze);
-hintEl.addEventListener("click", () => { hintEl.textContent = hint; });
+document.getElementById("new-maze").addEventListener("click", () => {
+  if (Hunt.confirmNew(inProgress())) {
+    startNewMaze();
+  }
+});
+levelSelect.addEventListener("change", () => {
+  if (Hunt.confirmNew(inProgress())) {
+    startNewMaze();
+  } else {
+    levelSelect.value = currentLevel;
+  }
+});
+hintEl.addEventListener("click", () => {
+  hintEl.textContent = hint;
+  hintEl.classList.add("shown");
+});
 buildArrows();
 Hunt.start(station => {
   if (station) {

@@ -187,6 +187,7 @@
     let activeTreasures = treasures.slice(0, 6);
     let stationSetCount = null;
     let cardsPerMatch = 3;
+    let currentLevel; // so the level picker can go back if a change is cancelled
 
     function shuffle(items) {
       for (let i = items.length - 1; i > 0; i--) {
@@ -241,6 +242,7 @@
     }
 
     function newGame() {
+      currentLevel = levelSelect.value;
       board.innerHTML = "";
       selectedCards = [];
       moves = 0;
@@ -288,6 +290,10 @@
 
     againButton.addEventListener("click", newGame);
     levelSelect.addEventListener("change", () => {
+      if (!Hunt.confirmNew(!won && (moves > 0 || selectedCards.length > 0))) {
+        levelSelect.value = currentLevel;
+        return;
+      }
       stationSetCount = null;
       newGame();
     });

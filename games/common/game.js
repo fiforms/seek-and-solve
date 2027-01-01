@@ -7,6 +7,7 @@
 //
 //   Hunt.start(station => { ... })  // station: {options, secret} or null in free play
 //   Hunt.win()                       // call when the player wins
+//   Hunt.confirmNew(inProgress)      // ask before a new game or "Start over" wipes a half-played one
 (function () {
   "use strict";
   const embedded = window.parent !== window;
@@ -54,6 +55,11 @@
       if (won) return;
       won = true;
       if (embedded) window.parent.postMessage({ type: "hunt:win" }, "*");
+    },
+
+    // True if it is fine to start a new game or start over. Asks the player first if one is in progress.
+    confirmNew(inProgress) {
+      return !inProgress || window.confirm("Are you sure? You will lose your place in this game.");
     },
 
     // Read a game option with a fallback, e.g. Hunt.option(station, "tries", 7).

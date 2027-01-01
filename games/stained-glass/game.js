@@ -267,6 +267,7 @@ undoButton.addEventListener("click", () => {
   saveGame();
 });
 restartButton.addEventListener("click", () => {
+  if (!Hunt.confirmNew(inProgress())) return;
   colors = givens.slice();
   history = [];
   hinted = null;
@@ -274,8 +275,17 @@ restartButton.addEventListener("click", () => {
   saveGame();
 });
 document.querySelector("#hint").addEventListener("click", hint);
-document.querySelector("#new-board").addEventListener("click", () => newPuzzle(level));
-levelSelect.addEventListener("change", () => newPuzzle(levelSelect.value));
+// Has the player done anything that a new puzzle would throw away?
+function inProgress() {
+  return !svg.classList.contains("won") && colors.some((color, i) => color !== givens[i]);
+}
+document.querySelector("#new-board").addEventListener("click", () => {
+  if (Hunt.confirmNew(inProgress())) newPuzzle(level);
+});
+levelSelect.addEventListener("change", () => {
+  if (Hunt.confirmNew(inProgress())) newPuzzle(levelSelect.value);
+  else levelSelect.value = level;
+});
 
 Hunt.start(station => {
   let preferred = "medium";

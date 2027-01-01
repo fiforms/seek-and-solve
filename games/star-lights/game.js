@@ -423,8 +423,17 @@ undoButton.addEventListener("click", () => {
   saveGame();
 });
 document.querySelector("#check").addEventListener("click", () => render(true));
-document.querySelector("#new-board").addEventListener("click", () => newPuzzle(level));
-levelSelect.addEventListener("change", () => newPuzzle(levelSelect.value));
+// Has the player done anything that a new puzzle would throw away?
+function inProgress() {
+  return !svg.classList.contains("won") && marks.some(mark => mark !== "blank");
+}
+document.querySelector("#new-board").addEventListener("click", () => {
+  if (Hunt.confirmNew(inProgress())) newPuzzle(level);
+});
+levelSelect.addEventListener("change", () => {
+  if (Hunt.confirmNew(inProgress())) newPuzzle(levelSelect.value);
+  else levelSelect.value = level;
+});
 showIds.addEventListener("change", () => {
   svg.classList.toggle("show-ids", showIds.checked);
   saveGame();

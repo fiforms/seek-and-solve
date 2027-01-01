@@ -470,6 +470,10 @@
     });
 
     $("difficulty").addEventListener("change", event => {
+      if (!Hunt.confirmNew(built > 0 && built < PART_COUNT)) {
+        event.target.value = level;
+        return;
+      }
       level = event.target.value;
       resetGame();
     });

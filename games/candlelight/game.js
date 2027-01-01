@@ -346,8 +346,17 @@ restartButton.addEventListener("click", () => {
   change(marks.flatMap((mark, cell) => (mark ? [[cell, 0]] : [])));
 });
 hintButton.addEventListener("click", hint);
-document.querySelector("#new-board").addEventListener("click", () => start(level));
-levelSelect.addEventListener("change", () => start(levelSelect.value));
+// Has the player done anything that a new puzzle would throw away?
+function inProgress() {
+  return !won && marks.some(Boolean);
+}
+document.querySelector("#new-board").addEventListener("click", () => {
+  if (Hunt.confirmNew(inProgress())) start(level);
+});
+levelSelect.addEventListener("change", () => {
+  if (Hunt.confirmNew(inProgress())) start(levelSelect.value);
+  else levelSelect.value = level;
+});
 
 Hunt.start(station => {
   let preferred = "easy";

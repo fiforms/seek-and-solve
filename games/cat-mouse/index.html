@@ -618,7 +618,11 @@ button.addEventListener("click", () => {
   if (finished) placeCharacters(false);      // same garden, and the program stays
   else runProgram();
 });
-newButton.addEventListener("click", () => { if (!running) newGame(); });
+// Has the player written a program that a new garden would erase?
+function inProgress() {
+  return !mouse.classList.contains("caught") && editor.value.trim() !== "";
+}
+newButton.addEventListener("click", () => { if (!running && Hunt.confirmNew(inProgress())) newGame(); });
 editor.addEventListener("keydown", event => {
   if (event.key === "Enter" && (event.ctrlKey || event.metaKey) && !running && !finished) {
     event.preventDefault();
@@ -640,14 +644,14 @@ function remember(key, value) {
   try { localStorage.setItem(key, value); } catch {}
 }
 sizeSelect.addEventListener("change", () => {
-  if (running) { sizeSelect.value = gridSize; return; }
+  if (running || !Hunt.confirmNew(inProgress())) { sizeSelect.value = gridSize; return; }
   remember("cat-mouse-size", sizeSelect.value);
   gridSize = Number(sizeSelect.value);
   buildGrid();
   newGame();
 });
 levelSelect.addEventListener("change", () => {
-  if (running) { levelSelect.value = level; return; }
+  if (running || !Hunt.confirmNew(inProgress())) { levelSelect.value = level; return; }
   level = Number(levelSelect.value);
   remember("cat-mouse-level", level);
   newGame();
