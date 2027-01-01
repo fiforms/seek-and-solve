@@ -31,6 +31,10 @@ window.GAME_CATALOG = [
     "blurb": "Answer Bible trivia to guide a shepherd through a hedge maze and find his lost lamb."
   },
   {
+    "id": "store-it-up", "title": "Store It Up", "emoji": "🧺", "hunt": true, "reveal": "overlay",
+    "blurb": "Push the food into place so the animals can board Noah's ark, then fill Joseph's storehouses in Egypt."
+  },
+  {
     "id": "star-lights", "title": "Star Lights", "emoji": "🌟", "hunt": true, "reveal": "overlay",
     "blurb": "Light one star in each color of a triangle tree. Numbers count the stars in each line."
   },

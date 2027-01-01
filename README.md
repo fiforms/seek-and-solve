@@ -29,6 +29,7 @@ It runs on Chromebooks, phones and any web host.
 | 🦊 | **Fox Hunt**: find one fox per row, column and color region, with no two touching | Logic |
 | 🕯️ | **Candlelight**: set out candles to light every street in Bethlehem, with no candle shining on another | Logic and proof |
 | 🐑 | **Shepherd's Maze**: answer Bible trivia to guide a shepherd through a hedge maze to his lost lamb | Bible trivia and navigation |
+| 🧺 | **Store It Up**: push food into place, Sokoban style, on Noah's ark, in Joseph's storehouses and on a six-sided honeycomb deck | Planning ahead and spatial reasoning |
 | 🌟 | **Star Lights**: one star per color region on a triangle tree; edge numbers count the stars in each line | Logic |
 | 🔺 | **Tri-doku**: Sudoku on a triangle; 1–4 in every block, no repeats three in a row along any line | Logic and number sense |
 | ❄️ | **Snowflake Jump**: hop snowflakes off the tree until the last one lands on top as the star | Planning ahead |
