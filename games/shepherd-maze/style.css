@@ -55,12 +55,136 @@
 .actor .shepherd { font-size: 1em; }
 .actor .lamb { font-size: .82em; }
 
+/* Harder levels are painted landscapes (scenery.js), darker at each level.
+   The canvas draws the walls, so the cells only place the shepherd and lamb. */
+@property --lamp-x { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --lamp-y { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+[data-theme="dusk"] {
+  --bar: #6b3a2a;
+  --accent: #f4b35a;
+  --frame-bg: #e9bd8b;
+  --card: #fff6e6;
+  --ink: #43291d;
+  --muted: #6b4634;
+  --line: #d9b48c;
+  --glow: #ffd7a0;
+  --rim: #40291a;
+}
+[data-theme="night"], [data-theme="valley"] {
+  color-scheme: dark;
+  --bar-ink: #eef4f6;
+  --error: #ffaca0;
+  --win: #9be3b0;
+  --right: #1f5138;
+  --wrong: #6a2c2c;
+}
+[data-theme="night"] {
+  --bar: #223a50;
+  --accent: #e9bd62;
+  --frame-bg: #111e2b;
+  --card: #22384a;
+  --ink: #e6eff3;
+  --muted: #b3c5cf;
+  --line: #3e5a6e;
+  --glow: #2b465c;
+  --rim: #070d14;
+}
+[data-theme="valley"] {
+  --bar: #41202a;
+  --accent: #e59a4c;
+  --frame-bg: #0d0a10;
+  --card: #2c222c;
+  --ink: #f2e7e1;
+  --muted: #c8b4b0;
+  --line: #57424c;
+  --glow: #35202a;
+  --rim: #000;
+}
+[data-theme]:not([data-theme=""]) .app {
+  background: radial-gradient(ellipse at 50% 0, var(--glow), transparent 75%), var(--frame-bg);
+}
+:is([data-theme="night"], [data-theme="valley"]) .stage .primary { border-color: var(--line); }
+:is([data-theme="night"], [data-theme="valley"]) :focus-visible { outline-color: var(--accent); }
+.status[data-message="error"] { color: var(--error, #952724); }
+.status[data-message="win"] { color: var(--win, #1a6241); }
+
+[data-theme]:not([data-theme=""]) .board {
+  --margin: calc((min(100cqw, 100cqh) - 8px) * .035); /* same as MARGIN in scenery.js */
+  padding: var(--margin);
+  border-color: var(--rim);
+  background: var(--rim);
+  box-shadow: 0 12px 34px #0008;
+  transition: --lamp-x .45s ease, --lamp-y .45s ease;
+}
+[data-theme]:not([data-theme=""]) .maze-cell { border-color: transparent; background: none; }
+.scene, .light { position: absolute; inset: 0; width: 100%; height: 100%; }
+.light {
+  --at: calc(3.5% + var(--lamp-x) * 93%) calc(3.5% + var(--lamp-y) * 93%);
+  transition: opacity 1.5s;
+}
+/* A low sun from the upper left. */
+[data-theme="dusk"] .light {
+  background: linear-gradient(135deg, #ffb04d55, #d9673620 45%, #2b1a4a66);
+}
+/* Moonlight, with a lantern around the shepherd and a faint glow on the lamb. */
+[data-theme="night"] .light {
+  background:
+    radial-gradient(circle at var(--at), #ffc46a66, #ffb24d22 12%, transparent 24%),
+    radial-gradient(circle at 90.7% 90.7%, #e6f4ff4d, transparent 11%),
+    radial-gradient(circle at var(--at), transparent 10%, #06102466 34%, #040b1c99 85%);
+}
+[data-theme="valley"] .light {
+  background:
+    radial-gradient(circle at var(--at), #ff9d4a73, #ff7d2e29 11%, transparent 22%),
+    radial-gradient(circle at 90.7% 90.7%, #f1e6ff4d, transparent 10%),
+    radial-gradient(circle at var(--at), transparent 8%, #07040c60 30%, #04020794 85%);
+}
+/* Mist drifting through the valley. */
+[data-theme="valley"] .light::after {
+  content: "";
+  position: absolute;
+  inset: -10% -40%;
+  background:
+    radial-gradient(ellipse 30% 9% at 30% 35%, #c9bfd638, transparent),
+    radial-gradient(ellipse 34% 8% at 68% 58%, #c9bfd62e, transparent),
+    radial-gradient(ellipse 28% 9% at 42% 84%, #c9bfd638, transparent);
+  animation: drift 26s ease-in-out infinite alternate;
+}
+@keyframes drift { from { transform: translateX(-12%); } to { transform: translateX(12%); } }
+/* The lamb is found: the darkness lifts. */
+.board.found .light { opacity: .25; }
+
+:is([data-theme="night"], [data-theme="valley"]) .actor {
+  filter: drop-shadow(0 0 5px #ffdf9ecc) drop-shadow(0 3px 2px #000a);
+}
+
+.eyes {
+  position: absolute;
+  left: calc(3.5% + var(--x) * 93%);
+  top: calc(3.5% + var(--y) * 93%);
+  width: 2.6%;
+  height: .9%;
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(ellipse closest-side, #fff3a0 30%, #f0a51e 75%, transparent) left / 42% 100% no-repeat,
+    radial-gradient(ellipse closest-side, #fff3a0 30%, #f0a51e 75%, transparent) right / 42% 100% no-repeat;
+  filter: drop-shadow(0 0 3px #ffb52e);
+  animation: blink 7s infinite;
+}
+@keyframes blink {
+  0%, 44%, 48%, 78%, 100% { scale: 1 1; opacity: 1; }
+  46% { scale: 1 .1; opacity: 1; }
+  82%, 95% { scale: 1 .1; opacity: 0; }
+}
+.board.found .eyes { display: none; }
+
 .stage .info {
   flex-direction: column;
   gap: 6px;
 }
 .stage .status { max-width: 38em; }
-.pill { background: #31583a; }
+.pill { background: var(--bar); }
 
 /* Portrait: question across the top, answers beside the arrow pad.
    Hint, not New maze, sits under the down arrow, where a stray tap does no harm. */
@@ -104,12 +228,12 @@
 }
 .stage .answers button.correct {
   border-color: #3f8f4f;
-  background: #e4f2dc;
+  background: var(--right, #e4f2dc);
   opacity: 1;
 }
 .stage .answers button.wrong {
   border-color: #c65a4e;
-  background: #f8e6df;
+  background: var(--wrong, #f8e6df);
 }
 
 /* Arrow pad: four bold arrows around a hub. */
@@ -188,7 +312,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .maze-cell { transition: none; }
+  [data-theme]:not([data-theme=""]) .board, .light { transition: none; }
+  [data-theme="valley"] .light::after, .eyes { animation: none; }
 }
 
 /* Narrow phones: make room for the whole title beside the level picker. */

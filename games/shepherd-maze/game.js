@@ -2,12 +2,13 @@
 
 const START = 0;
 // path: how many steps the shortest route to the lamb takes.
+// theme: the landscape (scenery.js and style.css). Without one, the maze is plain lines on grass.
 const LEVELS = {
   beginner: { size: 6, path: [12, 16], pool: "easy" },
-  intermediate: { size: 7, path: [18, 22], pool: "medium" },
-  advanced: { size: 8, path: [24, 30], pool: "hard" },
+  intermediate: { size: 7, path: [18, 22], pool: "medium", theme: "dusk" },
+  advanced: { size: 8, path: [24, 30], pool: "hard", theme: "night" },
   // As long as advanced: these questions take real searching, so a bigger maze would drag.
-  expert: { size: 8, path: [24, 30], pool: "expert", clues: true }
+  expert: { size: 8, path: [24, 30], pool: "expert", clues: true, theme: "valley" }
 };
 const DIRECTIONS = [
   { name: "up", dx: 0, dy: -1, opposite: "down", key: "ArrowUp" },
@@ -108,6 +109,19 @@ function buildBoard() {
   board.replaceChildren();
   cells.length = 0;
   board.style.setProperty("--size", size);
+  const { theme } = LEVELS[currentLevel];
+  document.documentElement.dataset.theme = theme ?? "";
+  if (theme) {
+    const canvas = document.createElement("canvas");
+    canvas.className = "scene";
+    Scenery.paint(canvas, maze, size, theme);
+    const light = document.createElement("div");
+    light.className = "light";
+    board.append(canvas, light);
+    if (theme === "valley") {
+      addWolves();
+    }
+  }
 
   for (let i = 0; i < size * size; i++) {
     const cell = document.createElement("div");
@@ -140,7 +154,24 @@ function buildBoard() {
   drawActors();
 }
 
+// Three pairs of eyes watching from the rocks around the edge. They only blink.
+function addWolves() {
+  const spots = shuffle([[0, 0.45], [0, 0.8], [1, 0.25], [1, 0.6], [0.5, 1], [0.6, 0]]).slice(0, 3);
+  spots.forEach(([x, y], i) => {
+    const eyes = document.createElement("span");
+    eyes.className = "eyes";
+    eyes.style.setProperty("--x", x);
+    eyes.style.setProperty("--y", y);
+    eyes.style.animationDelay = `${-2.3 * i}s`;
+    board.append(eyes);
+  });
+}
+
 function drawActors() {
+  // Where the lantern shines, as a part of the maze's width and height.
+  board.style.setProperty("--lamp-x", (position % size + 0.5) / size);
+  board.style.setProperty("--lamp-y", (Math.floor(position / size) + 0.5) / size);
+  board.classList.toggle("found", position === finish);
   for (const cell of cells) {
     cell.replaceChildren();
   }
