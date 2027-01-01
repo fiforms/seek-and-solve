@@ -176,7 +176,33 @@ window.StoreArt = (() => {
       <ellipse cx="-6" cy="-42" rx="38" ry="25" fill="#8f5d36" stroke="#54321a" stroke-width="2.5"/>
       <g fill="#8f5d36" stroke="#54321a" stroke-width="2.5"><circle cx="16" cy="-83" r="9"/><circle cx="46" cy="-83" r="9"/><circle cx="31" cy="-64" r="23"/></g>
       <circle cx="16" cy="-83" r="4" fill="#d9a877"/><circle cx="46" cy="-83" r="4" fill="#d9a877"/><ellipse cx="34" cy="-56" rx="13" ry="10" fill="#d9b48a"/>
-      <ellipse cx="34" cy="-61" rx="5" ry="3.5" fill="#2b2118"/><path d="M34,-58 v4 M28,-53 Q31,-49 34,-53 Q37,-49 40,-53" stroke="#54321a" stroke-width="2" fill="none" stroke-linecap="round"/>${eye(23, -69)}${eye(42, -69)}` }
+      <ellipse cx="34" cy="-61" rx="5" ry="3.5" fill="#2b2118"/><path d="M34,-58 v4 M28,-53 Q31,-49 34,-53 Q31,-49 34,-53 Q37,-49 40,-53" stroke="#54321a" stroke-width="2" fill="none" stroke-linecap="round"/>${eye(23, -69)}${eye(42, -69)}` },
+    mother: { name: "families", head: [4, -92, 1.5], svg: `
+      <path d="M-6,-8 V-3 M10,-8 V-3" stroke="#c98d5b" stroke-width="7" stroke-linecap="round"/><path d="M-14,-74 Q2,-82 18,-74 L26,-10 Q2,-2 -22,-10 Z" fill="#fbf7ea" stroke="${line}" stroke-width="2.5"/>
+      <path d="M-17,-46 Q2,-39 21,-46" stroke="#2a8f8a" stroke-width="5" fill="none"/><path d="M-17,-94 Q-18,-116 3,-116 Q24,-116 23,-94 L25,-70 H-20 Z" fill="#2b2118"/>
+      <path d="M-9,-98 Q4,-104 18,-98 V-88 Q16,-75 5,-75 Q-7,-75 -9,-88 Z" fill="#c98d5b"/><path d="M-17,-101 Q3,-109 23,-101" stroke="#e2a921" stroke-width="4" fill="none"/>
+      ${eye(1, -91, 2.5)}${eye(12, -91, 2.5)}<path d="M3,-83 Q7,-79 11,-83" stroke="#7d3f2a" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M-10,-68 L8,-50 L26,-50" stroke="#c98d5b" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14,-56 H44 L39,-34 H19 Z" fill="#c08a4e" stroke="#6f4620" stroke-width="2.5"/><path d="M16,-47 H42" stroke="#8f5f2e" stroke-width="2"/>` },
+    boy: { name: "children", head: [3, -58, 1.6], svg: `
+      <path d="M-5,-12 V-3 M9,-12 V-3" stroke="#c98d5b" stroke-width="7" stroke-linecap="round"/><path d="M-11,-44 Q2,-49 15,-44 L19,-12 Q2,-6 -15,-12 Z" fill="#6fb0a4" stroke="${line}" stroke-width="2.5"/>
+      <path d="M-12,-38 L-20,-22 M16,-38 L26,-28" stroke="#c98d5b" stroke-width="6" stroke-linecap="round"/><path d="M-14,-26 Q2,-21 18,-26" stroke="#b5523b" stroke-width="4" fill="none"/>
+      <circle cx="3" cy="-61" r="17" fill="#c98d5b" stroke="${line}" stroke-width="2"/><path d="M-14,-61 Q-15,-80 3,-80 Q21,-80 20,-63 Q10,-72 -2,-69 Q-10,-68 -14,-61 Z" fill="#2b2118"/>
+      ${eye(0, -60, 2.5)}${eye(11, -60, 2.5)}<path d="M1,-52 Q6,-47 11,-52" stroke="#7d3f2a" stroke-width="2" fill="none" stroke-linecap="round"/>` },
+    brother: { name: "men", head: [4, -92, 1.5], svg: `
+      <path d="M-6,-8 V-3 M10,-8 V-3" stroke="#a86f45" stroke-width="7" stroke-linecap="round"/><path d="M-16,-74 Q2,-82 20,-74 L26,-10 Q2,-2 -22,-10 Z" fill="#7a6aa0" stroke="${line}" stroke-width="2.5"/>
+      <path d="M-4,-76 L-6,-7 H10 L8,-76 Z" fill="#d9c9a3"/><path d="M-20,-42 Q2,-35 24,-42" stroke="#b5523b" stroke-width="5" fill="none"/>
+      <path d="M-16,-92 Q-17,-116 3,-116 Q24,-116 23,-92 L25,-72 H-19 Z" fill="#e9dcc0" stroke="${line}" stroke-width="2"/><path d="M-9,-100 Q4,-106 18,-100 V-88 H-9 Z" fill="#c08a5c"/>
+      <path d="M-10,-91 Q-9,-68 5,-66 Q18,-68 18,-91 Q12,-85 5,-85 Q-3,-85 -10,-91 Z" fill="#4a2f1c"/><path d="M1,-79 Q5,-76 9,-79" stroke="#e0aa7c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M-16,-104 Q3,-111 23,-104" stroke="#7c3020" stroke-width="4" fill="none"/>${eye(1, -94, 2.5)}${eye(12, -94, 2.5)}
+      <path d="M17,-66 L31,-44" stroke="#7a6aa0" stroke-width="9" stroke-linecap="round"/><circle cx="32" cy="-42" r="5" fill="#c08a5c"/><path d="M26,-40 H40 L44,-16 Q34,-11 24,-16 Z" fill="#dcc08d" stroke="#7a5a2c" stroke-width="2.5"/>` },
+    jacob: { name: "travelers", head: [4, -90, 1.5], svg: `
+      <path d="M36,-4 V-96 Q36,-108 27,-106" stroke="#7a5232" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M-6,-8 V-3 M10,-8 V-3" stroke="#a86f45" stroke-width="7" stroke-linecap="round"/><path d="M-16,-72 Q2,-80 20,-72 L26,-10 Q2,-2 -22,-10 Z" fill="#4f7c9a" stroke="${line}" stroke-width="2.5"/>
+      <path d="M-20,-22 Q2,-15 25,-22" stroke="#e9c46a" stroke-width="5" fill="none"/>
+      <path d="M-16,-90 Q-17,-114 3,-114 Q24,-114 23,-90 L25,-68 H-19 Z" fill="#f3ead6" stroke="${line}" stroke-width="2"/><path d="M-9,-98 Q4,-104 18,-98 V-84 H-9 Z" fill="#d6a077"/>
+      <path d="M-11,-90 Q-12,-50 5,-44 Q20,-50 19,-90 Q12,-83 5,-83 Q-3,-83 -11,-90 Z" fill="#fff" stroke="#cfc9bd" stroke-width="1.5"/><path d="M0,-76 Q5,-72 10,-76" stroke="#a5563f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      ${eye(0, -91, 2.5)}${eye(11, -91, 2.5)}<path d="M-5,-97 H3 M8,-97 H16" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <path d="M17,-62 L34,-52" stroke="#4f7c9a" stroke-width="9" stroke-linecap="round"/><circle cx="36" cy="-51" r="5.5" fill="#d6a077"/>` }
   };
 
   // ---------- Scenes ----------
@@ -185,6 +211,24 @@ window.StoreArt = (() => {
   const palm = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0,0 Q-10,-70 8,-140" stroke="#8b6237" stroke-width="13" fill="none"/>
     <path d="M8,-140 Q-40,-170 -66,-120 Q-30,-140 8,-136 Q50,-176 80,-122 Q44,-144 8,-136 Q-22,-120 -34,-84 Q-34,-128 8,-140 Q44,-124 50,-82 Q52,-126 8,-140" fill="#4f8a3f"/></g>`;
   const pyramid = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-170,0 L0,-190 L60,0 Z" fill="#e7bd72"/><path d="M0,-190 L170,0 H60 Z" fill="#c99549"/></g>`;
+
+  // A row of windows, where the guests look out once they are inside.
+  const windows = count => Array.from({ length: count }, (_, i) => {
+    const x = 80 + 840 / count * (i + .5);
+    return `<g class="slot" data-slot="${i}" transform="translate(${x} 150)"><rect x="-45" y="-34" width="90" height="68" rx="10" fill="#4a2f1a" stroke="#e0b070" stroke-width="5"/></g>`;
+  }).join("");
+
+  const silos = count => Array.from({ length: count }, (_, i) => {
+    const gap = 900 / count, x = 50 + gap * (i + .5);
+    return `<g class="slot" data-slot="${i}" transform="translate(${x} 200)"><path d="M-56,0 V-95 Q-52,-180 0,-184 Q52,-180 56,-95 V0 Z" fill="#dcae6c" stroke="#8a5c28" stroke-width="5"/>
+      <path d="M-30,-22 V-90 Q-28,-130 0,-132 Q28,-130 30,-90 V-22 Z" fill="#7a5127"/></g>`;
+  }).join("");
+  const STOREHOUSE = `
+        <path d="M12,184 H988 L972,962 H28 Z" fill="#d3a25f" stroke="#8a5c28" stroke-width="6"/>
+        <path d="M14,300 H986 M17,420 H983 M19,540 H981 M21,660 H979 M24,780 H976 M26,880 H974 M28,920 H972" stroke="#b98747" stroke-width="4"/>
+        <rect x="0" y="180" width="1000" height="24" rx="5" fill="#f0d49a" stroke="#8a5c28" stroke-width="4"/>
+        <path d="${Array.from({ length: 24 }, (_, i) => `M${22 + i * 41},186 h22 v12 h-22 Z`).join(" ")}" fill="#2b6cb0"/>
+        <path d="M735,962 L745,850 H855 L865,962 Z" fill="#4b2f14" stroke="#8a5c28" stroke-width="7"/><path d="M732,846 H868" stroke="#2b6cb0" stroke-width="12"/>`;
 
   const SCENES = {
     ark: {
@@ -206,10 +250,7 @@ window.StoreArt = (() => {
         <path d="M12,300 H988 M16,420 H984 M22,540 H978 M28,660 H972 M36,780 H964 M44,880 H956 M52,920 H948" stroke="#7c4d25" stroke-width="5"/>
         <rect x="0" y="184" width="1000" height="18" rx="9" fill="#744720" stroke="#54331a" stroke-width="4"/>
         <path d="M742,962 V890 Q742,848 800,848 Q858,848 858,890 V962 Z" fill="#3a2413" stroke="#54331a" stroke-width="7"/>
-        ${Array.from({ length: count }, (_, i) => {
-          const gap = 840 / count, x = 80 + gap * (i + .5);
-          return `<g class="slot" data-slot="${i}" transform="translate(${x} 150)"><rect x="-45" y="-34" width="90" height="68" rx="10" fill="#4a2f1a" stroke="#e0b070" stroke-width="5"/></g>`;
-        }).join("")}`,
+        ${windows(count)}`,
       floor: "#d9ad72", floorAlt: "#d1a367", grain: "#bb8a4e", panel: "#5f3c1f", edge: "#4a2c14", wallInk: "#79502c", wallLines: "M-34,-25 H34 M-34,0 H34 M-34,25 H34", spot: "#fff0b8"
     },
     egypt: {
@@ -221,19 +262,22 @@ window.StoreArt = (() => {
         <path d="M0,815 Q400,790 800,820 T1600,810 V870 Q1200,850 800,872 T0,868 Z" fill="#5fa9c4"/><path d="M0,868 Q400,850 800,872 T1600,868 V1000 H0 Z" fill="#9dbb62"/>
         ${palm(110, 900, 1.2)}${palm(260, 865, .8)}${palm(1500, 900, 1.25)}${palm(1360, 860, .8)}`,
       ground: "#dcb468",
-      house: count => `
-        ${Array.from({ length: count }, (_, i) => {
-          const gap = 900 / count, x = 50 + gap * (i + .5);
-          return `<g class="slot" data-slot="${i}" transform="translate(${x} 200)"><path d="M-56,0 V-95 Q-52,-180 0,-184 Q52,-180 56,-95 V0 Z" fill="#dcae6c" stroke="#8a5c28" stroke-width="5"/>
-            <path d="M-30,-22 V-90 Q-28,-130 0,-132 Q28,-130 30,-90 V-22 Z" fill="#7a5127"/></g>`;
-        }).join("")}
-        <path d="M12,184 H988 L972,962 H28 Z" fill="#d3a25f" stroke="#8a5c28" stroke-width="6"/>
-        <path d="M14,300 H986 M17,420 H983 M19,540 H981 M21,660 H979 M24,780 H976 M26,880 H974 M28,920 H972" stroke="#b98747" stroke-width="4"/>
-        <rect x="0" y="180" width="1000" height="24" rx="5" fill="#f0d49a" stroke="#8a5c28" stroke-width="4"/>
-        <path d="${Array.from({ length: 24 }, (_, i) => `M${22 + i * 41},186 h22 v12 h-22 Z`).join(" ")}" fill="#2b6cb0"/>
-        <path d="M735,962 L745,850 H855 L865,962 Z" fill="#4b2f14" stroke="#8a5c28" stroke-width="7"/><path d="M732,846 H868" stroke="#2b6cb0" stroke-width="12"/>`,
+      house: count => silos(count) + STOREHOUSE,
       floor: "#efd6a2", floorAlt: "#e8cb92", grain: "#d3b070", panel: "#8a5c28", edge: "#7f5324", wallInk: "#a87438", wallLines: "M-36,-17 H36 M-36,17 H36 M0,-36 V-17 M-18,-17 V17 M18,-17 V17 M0,17 V36", spot: "#fff6d4"
     }
+  };
+
+  // The hungry years: the same place, dried out, with an upper floor of windows instead of silos.
+  const DRY = { "#f7b65f": "#e9c48a", "#fdeabf": "#f8ecd2", "#5fa9c4": "#b9b08a", "#9dbb62": "#d2b06c", "#4f8a3f": "#a98f4c", "#eac987": "#e3c48c" };
+  SCENES.famine = {
+    ...SCENES.egypt,
+    backdrop: SCENES.egypt.backdrop.replace(/#\w{6}/g, color => DRY[color] || color),
+    ground: "#cda765",
+    house: count => `
+      <rect x="62" y="92" width="876" height="100" fill="#dcae6c" stroke="#8a5c28" stroke-width="5"/>
+      <rect x="44" y="72" width="912" height="24" rx="5" fill="#f0d49a" stroke="#8a5c28" stroke-width="4"/>
+      <path d="${Array.from({ length: 22 }, (_, i) => `M${58 + i * 41},78 h22 v12 h-22 Z`).join(" ")}" fill="#b5523b"/>
+      ${windows(count)}${STOREHOUSE}`
   };
 
   // A full silo, for the Egypt chapter's progress.

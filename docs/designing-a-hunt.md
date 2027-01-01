@@ -74,7 +74,7 @@ Tips:
 | `fox-hunt` | Logic puzzle; the hardest one | 5–15 min | `size` (8 in a hunt; 6 is gentler), `attack` (false; true = stepping on a fox ends the game) |
 | `candlelight` | Logic puzzle: light up a dark town; has a Hint button | 3–15 min | `level`: `easy` (hunt default), `medium`, `hard` |
 | `shepherd-maze` | Bible trivia: each right answer is one step through a maze | 3–15 min; `expert` takes much longer | `level`: `beginner` (default), `intermediate`, `advanced`, `expert` (hard even for adults; have Bibles handy) |
-| `store-it-up` | Planning ahead: push food onto storage spots; has a Hint button | 2–15 min | `level`: `ark-1` to `ark-7` (default `ark-3`), `egypt-1` to `egypt-7` (much harder), `bees-1` to `bees-5` (six-sided tiles) |
+| `store-it-up` | Planning ahead: push food onto storage spots; has a Hint button | 2–15 min | `level`: `ark-1` to `ark-7` (default `ark-3`), `egypt-1` to `egypt-7` (much harder), `famine-1` to `famine-7` (small but tricky), `bees-1` to `bees-7` (six-sided tiles; 6 and 7 are tricky) |
 | `star-lights` | Logic puzzle on a triangle "tree" | 5–15 min | `level`: `starter`, `easy` (hunt default), `medium`, `hard`, `expert` |
 | `tri-doku` | Sudoku-style number logic on triangles | 5–15 min | `level`: `starter`, `easy` (hunt default), `medium`, `hard`, `expert` |
 | `snowflake-jump` | Planning ahead, peg-solitaire style; has a Hint button | 3–10 min | `level`: `starter`, `easy`, `medium` (hunt default), `hard`, `expert`, `full` |

@@ -98,7 +98,7 @@ function fillSlots(newest = null) {
   svg.querySelectorAll(".slot").forEach((slot, i) => {
     const id = `${chapterId}-${i + 1}`;
     if (done[id] === undefined || slot.querySelector(".filling")) return;
-    const { head: [x, y, zoom], svg: art } = StoreArt.GUESTS[levels[i].guest];
+    const { head: [x, y, zoom], svg: art } = StoreArt.GUESTS[[levels[i].guest].flat()[0]];
     const w = 84 / zoom, h = 62 / zoom;
     slot.insertAdjacentHTML("beforeend", `<g class="filling${id === newest ? " new" : ""}">${scene === "egypt" ? StoreArt.SILO_FULL
       : `<svg x="-42" y="-31" width="84" height="62" viewBox="${x - w / 2} ${y - h / 2} ${w} ${h}">${art}</svg>`}</g>`);
@@ -117,6 +117,7 @@ function draw() {
   const extraWidth = board.shape === "hex" ? 0.5 : 0;
   const rows = board.shape === "hex" ? (board.h - 1) * Math.sqrt(3) / 2 + 2 / Math.sqrt(3) : board.h;
   cell = Math.min(PLAY.width / (board.w + extraWidth), PLAY.height / rows, PLAY.largest);
+  const guests = [level.guest].flat();
   const body = (kind, art) => `<g class="${kind}"><g class="body">${art}</g></g>`;
   svg.innerHTML = `
     <g class="scenery"><rect x="-3000" y="935" width="7000" height="3000" fill="${scene.ground}"/>${scene.house(chapter.levels.length)}</g>
@@ -124,8 +125,8 @@ function draw() {
     <g class="foods">${boxes.map(() => body("food", StoreArt.FOODS[level.food].svg)).join("")}</g>
     ${body("hero", StoreArt.HEROES[chapter.hero])}
     <g class="hints"></g>
-    <g class="scenery">${[300, 150].map(x => `<g class="guest" data-x="${x}" style="transform: translate(${x}px, 990px) scale(1.05)">
-      <g class="body">${StoreArt.GUESTS[level.guest].svg}</g></g>`).join("")}</g>`;
+    <g class="scenery">${[300, 150].map((x, i) => `<g class="guest" data-x="${x}" style="transform: translate(${x}px, 990px) scale(1.05)">
+      <g class="body">${StoreArt.GUESTS[guests[i] || guests[0]].svg}</g></g>`).join("")}</g>`;
   heroEl = svg.querySelector(".hero");
   boxEls = [...svg.querySelectorAll(".food")];
   hintLayer = svg.querySelector(".hints");
@@ -229,10 +230,10 @@ function win() {
   done[level.id] = Math.min(pushes, done[level.id] ?? Infinity);
   fillSlots(level.id);
   labelLevels();
-  const { name } = StoreArt.GUESTS[level.guest];
+  const arrive = level.arrive || `In come the ${StoreArt.GUESTS[level.guest].name}!`;
   const score = pushes === fewest ? `Stored in ${pushes} pushes, the fewest possible! ⭐` : `Stored in ${pushes} pushes. (It can be done in ${fewest}.)`;
   message(chapterDone() && level.number === level.chapter.levels.length ? `${score} ${level.chapter.done}`
-    : `${score} ${level.chapter.scene === "egypt" ? "In come the donkeys with more grain!" : `In come the ${name}!`}`, "win");
+    : `${score} ${arrive}`, "win");
   Hunt.win();
   setTimeout(() => { if (won && !nextButton.disabled && !Hunt.embedded) nextButton.focus(); }, 300);
 }
